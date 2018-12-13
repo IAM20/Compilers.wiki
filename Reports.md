@@ -132,11 +132,37 @@ getTypeOfID (TreeNode * t) {
 
 이렇게 하여, AST 에서 type checking 이 필요한 부분이 나오면, type check 를 하게됩니다.
 
+최종적인 main.c 의 모습은 아래와 같습니다.
+```cpp
+/* author : IAM20
+ * in main function.
+ */
+
+  AST = parse();
+  semanticAnalysis(AST);
+  printSymTab();
+```
+parse 함수는 scanner 를 사용하고, AST 를 생성합니다.<br>
+semanticAnalysis 함수는 AST 를 사용해서 semantic error 를 찾아냅니다.<br>
+모든 분석이 끝난 후, 생성된 symbol table 을 print 합니다.<br>
+<br>
+이를 flow 로 표현하면 아래와 같습니다.
+
+![flow](https://user-images.githubusercontent.com/35682872/49925361-0130f700-fefc-11e8-8337-ab63a3a91678.png)
+
+
+이로써, 이번학기 project1, project2, project3 이 모두 종료되었습니다.
+
 ### Results
-Catch 할 수 있는 type error 는 아래와 같습니다.
+Catch 할 수 있는 error 는 아래와 같습니다.
 > index type error <br>
 > assign type error <br>
 > function call parameter error <br>
 > void type id error <br>
 > function call error <br>
 > return type error <br>
+> Syntax error<br>
+> Lexical error<br>
+
+Syntax spec 은 `cminus.y` 에 정의되어 있습니다. <br>
+Lexical spec 은 `cminus.l` 에 정의되어 있습니다.<br>
